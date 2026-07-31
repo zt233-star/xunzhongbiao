@@ -8,6 +8,7 @@ services:
     rootDir: server
     plan: free
     buildCommand: npm install
+    preDeployCommand: npx prisma db push --accept-data-loss && npx tsx prisma/seed.ts
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeploy: true
@@ -17,7 +18,7 @@ services:
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET
-        sync: false
+        value: xunzhongbiao-jwt-secret-2026-ruoxun-tech
       - key: JWT_EXPIRES_IN
         value: 7d
       - key: FRONTEND_URL
