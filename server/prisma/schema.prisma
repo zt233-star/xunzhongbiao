@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== 供应商 ====================
+model Supplier {
+  id                String   @id @default(uuid())
+  phone             String   @unique                    // 手机号
+  password          String                               // bcrypt 加密密码
+  companyName       String                               // 企业全称
+  creditCode        String   @unique                    // 统一社会信用代码
+  contactName       String                               // 联系人姓名
+  email             String                               // 邮箱
+  fulltimeStaff     Int                                  // 全职标注人数
+  parttimeStaff     Int                                  // 兼职标注人数
+  projectExperience String                               // 以往项目经验
+  intendedTypes     String                               // 意向项目类型（逗号分隔）
+  status            String   @default("PENDING")        // 认证状态: PENDING/UNDER_REVIEW/APPROVED/REJECTED
+  rejectReason      String?                              // 审核不通过原因
+  licenseFile       String?                             // 营业执照文件路径
+  qualificationFile String?                             // 资质证明文件路径
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  applications  Application[]
+  notifications Notification[]
+}
+
+// ==================== 标注项目 ====================
+model Project {
+  id            String   @id @default(uuid())
+  title         String                               // 项目标题
+  type          String                               // 项目类型
+  description   String                               // 项目描述
+  requirements  String                               // 标注要求（逗号分隔）
+  scale         String                               // 数据规模
+  duration      String                               // 项目周期
+  teamSize      String                               // 团队规模要求
+  settlement    String                               // 结算方式
+  deadline      String                               // 截止日期
+  status        String   @default("RECRUITING")       // 项目状态: RECRUITING/IN_PROGRESS/COMPLETED/PAUSED
+  priority      Int      @default(0)                 // 优先级（越高越靠前）
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  applications Application[]
+}
+
+// ==================== 合作申请 ====================
+model Application {
+  id          String   @id @default(uuid())
+  supplierId  String
+  projectId   String
+  message     String                               // 供应商附言
+  status      String   @default("PENDING")         // 申请状态: PENDING/UNDER_REVIEW/APPROVED/REJECTED
+  rejectReason String?                              // 不通过原因
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  supplier Supplier @relation(fields: [supplierId], references: [id])
+  project  Project  @relation(fields: [projectId], references: [id])
+}
+
+// ==================== 管理员 ====================
+model Admin {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String                               // bcrypt 加密
+  name      String                               // 真实姓名
+  role      String   @default("OPERATOR")         // 角色: SUPER_ADMIN/OPERATOR
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==================== 站内通知 ====================
+model Notification {
+  id         String   @id @default(uuid())
+  supplierId String                              // 接收者供应商 ID
+  title      String
+  content    String
+  type       String   @default("SYSTEM")          // SYSTEM/APPROVAL/REJECTION
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  supplier Supplier @relation(fields: [supplierId], references: [id])
+}

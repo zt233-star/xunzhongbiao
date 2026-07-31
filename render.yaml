@@ -1,0 +1,24 @@
+# Render 部署配置 — 浔众标后端 API
+# 文档: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: xunzhongbiao-api
+    env: node
+    region: singapore
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: FRONTEND_URL
+        sync: false
