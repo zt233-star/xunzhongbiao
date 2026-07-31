@@ -138,19 +138,20 @@ router.post('/upload', authMiddleware, upload.single('file'), async (req, res) =
       return error(res, '文件类型参数错误');
     }
 
-    const filePath = `/uploads/${req.file.filename}`;
+    // Vercel Serverless 使用内存存储，文件不持久化到磁盘
+    // 数据库中存储文件名作为标记
+    const fileName = `${type}-${Date.now()}-${req.file.originalname}`;
 
-    // 更新供应商记录
     const updateData = type === 'license'
-      ? { licenseFile: filePath }
-      : { qualificationFile: filePath };
+      ? { licenseFile: fileName }
+      : { qualificationFile: fileName };
 
     await prisma.supplier.update({
       where: { id: req.userId },
       data: updateData,
     });
 
-    success(res, { path: filePath, filename: req.file.originalname }, '文件上传成功');
+    success(res, { path: fileName, filename: req.file.originalname }, '文件上传成功');
   } catch (err) {
     console.error('文件上传错误:', err);
     error(res, '文件上传失败', 500);

@@ -54,14 +54,19 @@ app.use((err: Error, _req: express.Request, res: express.Response, _next: expres
   res.status(500).json({ success: false, message: '服务器内部错误' });
 });
 
-// ===== 启动 =====
-app.listen(PORT, () => {
-  console.log(`🚀 浔众标 API 服务已启动: http://localhost:${PORT}`);
-  console.log(`   前端地址: ${FRONTEND_URL}`);
-  console.log(`   管理员默认账号: admin / admin123`);
-});
+// ===== 导出 app（Vercel Serverless 用） =====
+export default app;
 
-// 数据库连接测试
-prisma.$connect()
-  .then(() => console.log('✅ 数据库连接成功'))
-  .catch((e) => console.error('❌ 数据库连接失败:', e));
+// ===== 启动（仅本地开发时执行，Vercel 环境跳过） =====
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 浔众标 API 服务已启动: http://localhost:${PORT}`);
+    console.log(`   前端地址: ${FRONTEND_URL}`);
+    console.log(`   管理员默认账号: admin / admin123`);
+  });
+
+  // 数据库连接测试（仅本地）
+  prisma.$connect()
+    .then(() => console.log('✅ 数据库连接成功'))
+    .catch((e) => console.error('❌ 数据库连接失败:', e));
+}
