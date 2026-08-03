@@ -58,13 +58,13 @@ export function Footer() {
             <h4 className="mb-3 text-sm font-semibold text-primary">联系我们</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 shrink-0 text-primary" /> 400-888-0000
+                <Phone className="h-4 w-4 shrink-0 text-primary" /> 15312020073
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-primary" /> contact@biaoguanjia.com
+                <Mail className="h-4 w-4 shrink-0 text-primary" /> 18852074591@163.com
               </li>
               <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-primary" /> 北京市海淀区中关村软件园
+                <MapPin className="h-4 w-4 shrink-0 text-primary" /> 江苏省淮安市盱眙县宁淮智能制造产业园
               </li>
             </ul>
           </div>
