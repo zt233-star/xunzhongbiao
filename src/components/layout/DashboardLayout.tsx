@@ -5,7 +5,6 @@ import {
   FileText,
   UserCog,
   LogOut,
-  ClipboardCheck,
   Bell,
   CheckCheck,
   BellOff,
@@ -178,8 +177,8 @@ export function DashboardLayout() {
       <header className="sticky top-0 z-40 glass-nav">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4">
           <div className="flex items-center gap-2 font-bold">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-brand text-primary-foreground">
-              <ClipboardCheck className="h-4 w-4" />
+            <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg">
+              <img src="/logo.png" alt="浔众标" className="h-full w-full object-cover" />
             </div>
             <span className="text-gradient">浔众标</span>
             <span className="hidden text-sm font-normal text-muted-foreground sm:inline">

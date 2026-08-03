@@ -2,7 +2,6 @@ import { useState, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 import {
-  ClipboardCheck,
   ArrowLeft,
   Building2,
   Users,
@@ -198,8 +197,8 @@ export function Register() {
       <Card className="glass-card glow-border">
         <CardHeader>
           <div className="mb-2 flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <ClipboardCheck className="h-5 w-5" />
+            <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg">
+              <img src="/logo.png" alt="浔众标" className="h-full w-full object-cover" />
             </div>
             <div>
               <CardTitle className="text-2xl">

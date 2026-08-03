@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '@/hooks/use-document-title';
-import { ClipboardCheck, Eye, EyeOff, MessageSquare, ArrowLeft, KeyRound } from 'lucide-react';
+import { Eye, EyeOff, MessageSquare, ArrowLeft, KeyRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -175,8 +175,12 @@ export function Login() {
 
       <Card className="relative w-full max-w-md glass-card glow-border">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-brand text-primary-foreground glow-primary">
-            {mode === 'reset' ? <KeyRound className="h-6 w-6" /> : <ClipboardCheck className="h-6 w-6" />}
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-gradient-brand text-primary-foreground glow-primary">
+            {mode === 'reset' ? (
+              <KeyRound className="h-6 w-6" />
+            ) : (
+              <img src="/logo.png" alt="浔众标" className="h-full w-full object-cover" />
+            )}
           </div>
           <CardTitle className="text-2xl">
             {mode === 'reset' ? (

@@ -208,8 +208,8 @@ export function Home() {
           </div>
           <Card className="w-full max-w-xs glass-card glow-border bg-primary/5 border-primary/20">
             <CardContent className="pt-6 text-center">
-              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-brand text-primary-foreground">
-                <FolderOpen className="h-7 w-7" />
+              <div className="mb-3 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-gradient-brand text-primary-foreground">
+                <img src="/logo.png" alt="浔众标" className="h-full w-full object-cover" />
               </div>
               <h3 className="text-lg font-semibold">浔众标平台</h3>
               <p className="mt-1 text-sm text-muted-foreground">

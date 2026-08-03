@@ -5,7 +5,6 @@ import {
   LogOut,
   LayoutDashboard,
   UserRound,
-  ClipboardCheck,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -35,8 +34,8 @@ const navLinks = [
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2 text-lg font-bold">
-      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-brand text-primary-foreground glow-primary">
-        <ClipboardCheck className="h-5 w-5" />
+      <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg glow-primary">
+        <img src="/logo.png" alt="浔众标" className="h-full w-full object-cover" />
       </div>
       <span className="text-gradient">浔众标</span>
     </Link>

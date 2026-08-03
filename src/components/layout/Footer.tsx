@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ClipboardCheck, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -8,8 +8,8 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <div className="mb-3 flex items-center gap-2 text-lg font-bold">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-brand text-primary-foreground">
-                <ClipboardCheck className="h-5 w-5" />
+              <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg">
+                <img src="/logo.png" alt="浔众标" className="h-full w-full object-cover" />
               </div>
               <span className="text-gradient">浔众标</span>
             </div>
