@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useDocumentTitle } from '@/hooks/use-document-title';
 import { FileText, ArrowRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -22,6 +23,7 @@ const statusStyles: Record<Application['status'], string> = {
 };
 
 export function Applications() {
+  useDocumentTitle('我的申请');
   const { user, applications } = useAuth();
 
   if (!user) return null;

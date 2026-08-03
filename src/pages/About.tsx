@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useDocumentTitle } from '@/hooks/use-document-title';
 import {
   ArrowRight,
   Target,
@@ -57,6 +58,7 @@ const services = [
 ];
 
 export function About() {
+  useDocumentTitle('关于我们');
   return (
     <div>
       {/* Hero */}

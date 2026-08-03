@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useDocumentTitle } from '@/hooks/use-document-title';
 import {
   FileText,
   Send,
@@ -26,6 +27,7 @@ import {
 } from '@/types';
 
 export function DashboardHome() {
+  useDocumentTitle('工作台');
   const { user, applications } = useAuth();
   const [recommended, setRecommended] = useState<AnnotationProject[]>([]);
 

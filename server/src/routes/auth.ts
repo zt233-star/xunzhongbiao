@@ -200,6 +200,38 @@ router.post('/login/sms', async (req, res) => {
   }
 });
 
+// ===== 重置密码 =====
+router.post('/reset-password', async (req, res) => {
+  try {
+    const { phone, code, newPassword } = req.body;
+    if (!phone || !code || !newPassword) {
+      return error(res, '请输入手机号、验证码和新密码');
+    }
+    if (!/^1[3-9]\d{9}$/.test(phone)) return error(res, '手机号格式不正确');
+    if (newPassword.length < 6) return error(res, '密码至少6位');
+
+    // 验证验证码
+    const verifyResult = verifySmsCode(phone, code);
+    if (!verifyResult.success) return error(res, verifyResult.message);
+
+    // 查找用户
+    const supplier = await prisma.supplier.findUnique({ where: { phone } });
+    if (!supplier) return error(res, '该手机号未注册');
+
+    // 更新密码
+    const hashedPassword = await hashPassword(newPassword);
+    await prisma.supplier.update({
+      where: { id: supplier.id },
+      data: { password: hashedPassword },
+    });
+
+    success(res, null, '密码重置成功，请使用新密码登录');
+  } catch (err) {
+    console.error('重置密码错误:', err);
+    error(res, '重置密码失败', 500);
+  }
+});
+
 // ===== 管理员登录 =====
 router.post('/admin/login', async (req, res) => {
   try {

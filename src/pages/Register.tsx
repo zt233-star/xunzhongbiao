@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useDocumentTitle } from '@/hooks/use-document-title';
 import {
   ClipboardCheck,
   ArrowLeft,
@@ -96,6 +97,7 @@ function FieldError({ error }: { error?: string }) {
 }
 
 export function Register() {
+  useDocumentTitle('供应商注册');
   const navigate = useNavigate();
   const { register } = useAuth();
   const [data, setData] = useState<FormState>(initialState);

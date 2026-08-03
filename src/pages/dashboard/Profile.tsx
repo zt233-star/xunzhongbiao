@@ -19,8 +19,10 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { useAuth } from '@/context/AuthContext';
 import { PROJECT_TYPE_LABELS, type ProjectType } from '@/types';
+import { useDocumentTitle } from '@/hooks/use-document-title';
 
 export function Profile() {
+  useDocumentTitle('企业资料');
   const { user } = useAuth();
 
   if (!user) return null;

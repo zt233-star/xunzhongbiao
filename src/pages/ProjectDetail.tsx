@@ -1,5 +1,6 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { useDocumentTitle } from '@/hooks/use-document-title';
 import {
   ArrowLeft,
   Users,
@@ -46,6 +47,7 @@ const statusStyles: Record<string, string> = {
 };
 
 export function ProjectDetail() {
+  useDocumentTitle('项目详情');
   const { id } = useParams();
   const navigate = useNavigate();
   const { user, applyProject, hasApplied } = useAuth();

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useDocumentTitle } from '@/hooks/use-document-title';
 import {
   ArrowRight,
   FolderOpen,
@@ -125,6 +126,7 @@ const steps = [
 ];
 
 export function Home() {
+  useDocumentTitle();
   const [recruitingProjects, setRecruitingProjects] = useState<AnnotationProject[]>([]);
 
   useEffect(() => {

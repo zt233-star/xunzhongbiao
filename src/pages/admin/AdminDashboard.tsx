@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useDocumentTitle } from '@/hooks/use-document-title';
 import {
   Users,
   FolderOpen,
@@ -147,6 +148,7 @@ const EMPTY_FORM: ProjectForm = {
 };
 
 export function AdminDashboard() {
+  useDocumentTitle('管理后台');
   const navigate = useNavigate();
   const [stats, setStats] = useState({
     totalSuppliers: 0, approvedSuppliers: 0, totalProjects: 0,
